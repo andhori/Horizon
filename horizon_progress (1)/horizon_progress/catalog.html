@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog - Horizon</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <script src="javarice.js" defer></script>
+    <link rel="icon" href="IMG/H.png" type="image/x-icon">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo"><a href="index.html">HORIZON</a></div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+  <nav class="nav-center" id="navMenu">
+    <a href="catalog.html">Catalog</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+</header>
+
+<!-- CATALOG PAGE -->
+<section class="catalog-page">
+
+  <!-- Brand Carousel (top) -->
+  <div class="catalog-carousel-wrap">
+    <button class="carousel-arrow carousel-prev" id="carouselPrev">&#8592;</button>
+    <div class="carousel-viewport">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-item" data-brand="tesla"><img src="IMG/img-tesla.png" alt="Tesla"></div>
+        <div class="carousel-item" data-brand="porsche"><img src="IMG/img-porsche.png" alt="Porsche"></div>
+        <div class="carousel-item" data-brand="foton"><img src="IMG/img-foton.png" alt="Foton"></div>
+        <div class="carousel-item" data-brand="toyota"><img src="IMG/img-toyota.png" alt="Toyota"></div>
+        <div class="carousel-item" data-brand="bmw"><img src="IMG/img-bmw.png" alt="BMW"></div>
+        <div class="carousel-item" data-brand="benz"><img src="IMG/img-benz.png" alt="Mercedes-Benz"></div>
+        <div class="carousel-item" data-brand="lexus"><img src="IMG/img-lexus.png" alt="Lexus"></div>
+      </div>
+    </div>
+    <button class="carousel-arrow carousel-next" id="carouselNext">&#8594;</button>
+  </div>
+
+  <!-- Active Brand Underline Indicator -->
+  <div class="catalog-brand-bar">
+    <div class="catalog-brand-underline" id="brandUnderline"></div>
+  </div>
+
+  <!-- Filters Row -->
+  <div class="catalog-filters">
+    <div class="filter-group">
+      <label for="categoryFilter">Category</label>
+      <select id="categoryFilter" onchange="filterCars()">
+        <option value="all">All</option>
+        <option value="sedan">Sedan</option>
+        <option value="suv">SUV</option>
+        <option value="sports">Sports</option>
+        <option value="electric">Electric</option>
+        <option value="truck">Truck</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="brandFilter">Brand</label>
+      <select id="brandFilter" onchange="filterCars()">
+        <option value="all">All Brands</option>
+        <option value="bmw">BMW</option>
+        <option value="benz">Mercedes-Benz</option>
+        <option value="toyota">Toyota</option>
+        <option value="tesla">Tesla</option>
+        <option value="porsche">Porsche</option>
+        <option value="lexus">Lexus</option>
+        <option value="foton">Foton</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="yearFilter">Year</label>
+      <select id="yearFilter" onchange="filterCars()">
+        <option value="all">All Years</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018 &amp; Older</option>
+      </select>
+    </div>
+    <div class="filter-results" id="filterResults">Showing all vehicles</div>
+  </div>
+
+  <!-- Car Grid -->
+  <div class="car-grid" id="carGrid">
+
+    <!-- BMW -->
+    <div class="car-card-catalog" data-brand="bmw" data-category="sedan" data-year="2023">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_m3.png" alt="BMW M3 White" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW M3 (white)</p>
+        <p class="car-card-year">2023</p>
+        <button class="car-see-more" onclick="alert('BMW M3 2023 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="bmw" data-category="sedan" data-year="2021">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_m5.png" alt="BMW M5 Blue" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW M5 (blue)</p>
+        <p class="car-card-year">2021</p>
+        <button class="car-see-more" onclick="alert('BMW M5 2021 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="bmw" data-category="sports" data-year="2020">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_i8.png" alt="BMW i8 White" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW i8 (white)</p>
+        <p class="car-card-year">2020</p>
+        <button class="car-see-more" onclick="alert('BMW i8 2020 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="bmw" data-category="sedan" data-year="2018">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_m3_2003.png" alt="BMW 3 Series Red" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW 3 Series (red)</p>
+        <p class="car-card-year">2003</p>
+        <button class="car-see-more" onclick="alert('BMW 3 Series 2003 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="bmw" data-category="suv" data-year="2018">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_x3.png" alt="BMW X3 Grey" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW X3 (grey)</p>
+        <p class="car-card-year">2017</p>
+        <button class="car-see-more" onclick="alert('BMW X3 2017 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="bmw" data-category="suv" data-year="2021">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_blue.png" alt="BMW X1 Blue" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW X1 (blue)</p>
+        <p class="car-card-year">2021</p>
+        <button class="car-see-more" onclick="alert('BMW X1 2021 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="bmw" data-category="sedan" data-year="2019">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_m3_hr.png" alt="BMW M3 White 2019" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW M3 (white)</p>
+        <p class="car-card-year">2019</p>
+        <button class="car-see-more" onclick="alert('BMW M3 2019 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="bmw" data-category="sports" data-year="2018">
+      <div class="car-card-img-wrap">
+        <img src="./Vehicles/bmw_m3.png" alt="BMW M2 White" onerror="this.src='IMG/img-bmw.png'; this.style.objectFit='contain'; this.style.padding='20px'">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">BMW M2 (white)</p>
+        <p class="car-card-year">2017</p>
+        <button class="car-see-more" onclick="alert('BMW M2 2017 — Contact us for pricing and availability!')">See more</button>
+      </div>
+    </div>
+
+    <!-- Mercedes-Benz -->
+    <div class="car-card-catalog" data-brand="benz" data-category="sedan" data-year="2022">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-benz.png" alt="Mercedes-Benz" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Mercedes C-Class (black)</p>
+        <p class="car-card-year">2022</p>
+        <button class="car-see-more" onclick="alert('Mercedes C-Class 2022 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="benz" data-category="suv" data-year="2023">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-benz.png" alt="Mercedes GLE" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Mercedes GLE (silver)</p>
+        <p class="car-card-year">2023</p>
+        <button class="car-see-more" onclick="alert('Mercedes GLE 2023 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <!-- Toyota -->
+    <div class="car-card-catalog" data-brand="toyota" data-category="suv" data-year="2022">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-toyota.png" alt="Toyota Fortuner" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Toyota Fortuner (white)</p>
+        <p class="car-card-year">2022</p>
+        <button class="car-see-more" onclick="alert('Toyota Fortuner 2022 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="toyota" data-category="sedan" data-year="2021">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-toyota.png" alt="Toyota Camry" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Toyota Camry (grey)</p>
+        <p class="car-card-year">2021</p>
+        <button class="car-see-more" onclick="alert('Toyota Camry 2021 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <!-- Tesla -->
+    <div class="car-card-catalog" data-brand="tesla" data-category="electric" data-year="2023">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-tesla.png" alt="Tesla Model 3" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Tesla Model 3 (red)</p>
+        <p class="car-card-year">2023</p>
+        <button class="car-see-more" onclick="alert('Tesla Model 3 2023 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="tesla" data-category="electric" data-year="2022">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-tesla.png" alt="Tesla Model X" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Tesla Model X (white)</p>
+        <p class="car-card-year">2022</p>
+        <button class="car-see-more" onclick="alert('Tesla Model X 2022 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <!-- Porsche -->
+    <div class="car-card-catalog" data-brand="porsche" data-category="sports" data-year="2022">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-porsche.png" alt="Porsche 911" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Porsche 911 (yellow)</p>
+        <p class="car-card-year">2022</p>
+        <button class="car-see-more" onclick="alert('Porsche 911 2022 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <div class="car-card-catalog" data-brand="porsche" data-category="suv" data-year="2021">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-porsche.png" alt="Porsche Cayenne" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Porsche Cayenne (black)</p>
+        <p class="car-card-year">2021</p>
+        <button class="car-see-more" onclick="alert('Porsche Cayenne 2021 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <!-- Lexus -->
+    <div class="car-card-catalog" data-brand="lexus" data-category="sedan" data-year="2022">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-lexus.png" alt="Lexus ES" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Lexus ES 350 (silver)</p>
+        <p class="car-card-year">2022</p>
+        <button class="car-see-more" onclick="alert('Lexus ES 350 2022 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
+
+    <!-- Foton -->
+    <div class="car-card-catalog" data-brand="foton" data-category="truck" data-year="2021">
+      <div class="car-card-img-wrap">
+        <img src="IMG/img-foton.png" alt="Foton Tunland" style="object-fit:contain; padding:20px;">
+      </div>
+      <div class="car-card-info">
+        <p class="car-card-name">Foton Tunland (white)</p>
+        <p class="car-card-year">2021</p>
+        <button class="car-see-more" onclick="alert('Foton Tunland 2021 — Contact us for pricing!')">See more</button>
+      </div>
+    </div>
